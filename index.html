@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Supreme AI</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+  <h1>Welcome to Supreme AI 🤖</h1>
+  <input type="text" id="question" placeholder="Ask me anything..." size="40">
+  <button onclick="askAI()">Ask</button>
+  <p id="answer"></p>
+
+  <script>
+    async function askAI() {
+      let question = document.getElementById("question").value;
+      document.getElementById("answer").innerText = "Thinking...";
+
+      let response = await fetch("https://api-inference.huggingface.co/models/google/flan-t5-large", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer YOUR_API_KEY",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ inputs: question })
+      });
+
+      let result = await response.json();
+      document.getElementById("answer").innerText = result[0]?.generated_text || "Error!";
+    }
+  </script>
+</body>
+</html>
+<hr>
+<div style="margin-top:40px;">
+  <h3>📩 Contact Me</h3>
+  <p>Instagram:</p>
+  <a 
+    href="https://www.instagram.com/aizen0_osir" 
+    target="_blank"
+    style="text-decoration:none; font-size:18px; color:#E1306C; font-weight:bold;">
+    @aizen0_osir
+  </a>
+</div>
